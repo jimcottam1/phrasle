@@ -337,12 +337,18 @@ body {
 }
 
 /* Android (Samsung Internet / Chrome) draws an overlay scrollbar on top of
-   the content rather than beside it, so without this right padding it sits
-   over the Time column. */
+   the content, over the Time column, and flashes it whenever the list
+   appears — so it's hidden, and a bottom fade (toggled from main.js) shows
+   there's more to scroll instead. */
 .leaderboard-scroll {
   max-height: 50vh;
   overflow-y: auto;
-  padding-right: 10px;
+  scrollbar-width: none;
+}
+.leaderboard-scroll::-webkit-scrollbar { display: none; }
+.leaderboard-scroll--more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), rgba(0, 0, 0, 0.2));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), rgba(0, 0, 0, 0.2));
 }
 
 .modal-title {

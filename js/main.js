@@ -541,7 +541,16 @@ async function openLeaderboard() {
   }
 
   content.innerHTML = renderLeaderboardRows(rows);
+  content.scrollTop = 0;
+  updateScrollFade(content);
 }
+
+// The daily list scrolls with its scrollbar hidden (see .leaderboard-scroll),
+// so a bottom fade shows there's more below — dropped once you reach the end.
+function updateScrollFade(el) {
+  el.classList.toggle('leaderboard-scroll--more', el.scrollTop + el.clientHeight < el.scrollHeight - 2);
+}
+document.getElementById('leaderboard-content').addEventListener('scroll', (e) => updateScrollFade(e.target));
 
 // ---------------------------------------------------------------------------
 // Weekly leaderboard — weeks_ago=1 is the most recently completed Mon-Sun
