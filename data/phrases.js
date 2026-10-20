@@ -444,6 +444,115 @@ export const PHRASES = [
   { phrase: 'I WANT IT THAT WAY',                   category: 'Song Lyric'    },
 ];
 
+// Added after launch. Kept separate from PHRASES so the original tiers (and
+// therefore every day already played) stay exactly as they were — see
+// SCHEDULE_FROZEN_BEFORE below for how these are merged into future days.
+export const ADDED_PHRASES = [
+  { phrase: 'A CHRISTMAS CAROL',                   category: 'Book Title'  },
+  { phrase: 'ALICE IN WONDERLAND',                 category: 'Book Title'  },
+  { phrase: 'CIRCLE OF FRIENDS',                   category: 'Book Title'  },
+  { phrase: 'LIFE OF PI',                          category: 'Book Title'  },
+  { phrase: 'THE COLOUR PURPLE',                   category: 'Book Title'  },
+  { phrase: 'THE COUNTRY GIRLS',                   category: 'Book Title'  },
+  { phrase: 'THE FAMOUS FIVE',                     category: 'Book Title'  },
+  { phrase: 'THE GREAT GATSBY',                    category: 'Book Title'  },
+  { phrase: 'THE HANDMAIDS TALE',                  category: 'Book Title'  },
+  { phrase: 'THE HUNGER GAMES',                    category: 'Book Title'  },
+  { phrase: 'THE KITE RUNNER',                     category: 'Book Title'  },
+  { phrase: 'THE LITTLE PRINCE',                   category: 'Book Title'  },
+  { phrase: 'THE SECRET GARDEN',                   category: 'Book Title'  },
+  { phrase: 'THE SECRET SEVEN',                    category: 'Book Title'  },
+  { phrase: 'THE TIME MACHINE',                    category: 'Book Title'  },
+  { phrase: 'WAR AND PEACE',                       category: 'Book Title'  },
+  { phrase: 'WINNIE THE POOH',                     category: 'Book Title'  },
+  { phrase: 'FIFTY SHADES OF GREY',                category: 'Book Title'  },
+  { phrase: 'GONE WITH THE WIND',                  category: 'Book Title'  },
+  { phrase: 'LORD OF THE FLIES',                   category: 'Book Title'  },
+  { phrase: 'OF MICE AND MEN',                     category: 'Book Title'  },
+  { phrase: 'THE DA VINCI CODE',                   category: 'Book Title'  },
+  { phrase: 'THE SEA THE SEA',                     category: 'Book Title'  },
+  { phrase: 'A TALE OF TWO CITIES',                category: 'Book Title'  },
+  { phrase: 'AND THEN THERE WERE NONE',            category: 'Book Title'  },
+  { phrase: 'THE CALL OF THE WILD',                category: 'Book Title'  },
+  { phrase: 'THE CAT IN THE HAT',                  category: 'Book Title'  },
+  { phrase: 'THE CATCHER IN THE RYE',              category: 'Book Title'  },
+  { phrase: 'THE GIRL ON THE TRAIN',               category: 'Book Title'  },
+  { phrase: 'THE LORD OF THE RINGS',               category: 'Book Title'  },
+  { phrase: 'THE NAME OF THE ROSE',                category: 'Book Title'  },
+  { phrase: 'THE WAR OF THE WORLDS',               category: 'Book Title'  },
+  { phrase: 'THE WIND IN THE WILLOWS',             category: 'Book Title'  },
+  { phrase: 'THE OLD MAN AND THE SEA',             category: 'Book Title'  },
+  { phrase: 'A CLOCKWORK ORANGE',                  category: 'Book Title'  },
+  { phrase: 'BRAVE NEW WORLD',                     category: 'Book Title'  },
+  { phrase: 'PRIDE AND PREJUDICE',                 category: 'Book Title'  },
+  { phrase: 'THE JUNGLE BOOK',                     category: 'Book Title'  },
+  { phrase: 'THE PRINCESS BRIDE',                  category: 'Book Title'  },
+  { phrase: 'THE THREE MUSKETEERS',                category: 'Book Title'  },
+  { phrase: 'ANNE OF GREEN GABLES',                category: 'Book Title'  },
+  { phrase: 'THE BOOK OF EVIDENCE',                category: 'Book Title'  },
+  { phrase: 'TO KILL A MOCKINGBIRD',               category: 'Book Title'  },
+  { phrase: 'JAMES AND THE GIANT PEACH',           category: 'Book Title'  },
+  { phrase: 'LITTLE HOUSE ON THE PRAIRIE',         category: 'Book Title'  },
+  { phrase: 'MURDER ON THE ORIENT EXPRESS',        category: 'Book Title'  },
+  { phrase: 'THE COUNT OF MONTE CRISTO',           category: 'Book Title'  },
+  { phrase: 'THE PICTURE OF DORIAN GRAY',          category: 'Book Title'  },
+  { phrase: 'THE SILENCE OF THE LAMBS',            category: 'Book Title'  },
+  { phrase: 'THE TALE OF PETER RABBIT',            category: 'Book Title'  },
+  { phrase: 'WHERE THE WILD THINGS ARE',           category: 'Book Title'  },
+  { phrase: 'AROUND THE WORLD IN EIGHTY DAYS',     category: 'Book Title'  },
+  { phrase: 'THE TIGER WHO CAME TO TEA',           category: 'Book Title'  },
+  { phrase: 'THE VERY HUNGRY CATERPILLAR',         category: 'Book Title'  },
+  { phrase: 'CHARLIE AND THE CHOCOLATE FACTORY',   category: 'Book Title'  },
+  { phrase: 'FIVE GO TO SMUGGLERS TOP',            category: 'Book Title'  },
+  { phrase: 'THE HOUND OF THE BASKERVILLES',       category: 'Book Title'  },
+  { phrase: 'HARRY POTTER AND THE PHILOSOPHERS STONE', category: 'Book Title'  },
+  { phrase: 'ONE FLEW OVER THE CUCKOOS NEST',      category: 'Book Title'  },
+  { phrase: 'THE BOY IN THE STRIPED PYJAMAS',      category: 'Book Title'  },
+  { phrase: 'THE HITCHHIKERS GUIDE TO THE GALAXY', category: 'Book Title'  },
+  { phrase: 'THE LION THE WITCH AND THE WARDROBE', category: 'Book Title'  },
+  { phrase: 'THE CURIOUS INCIDENT OF THE DOG IN THE NIGHTTIME', category: 'Book Title'  },
+  { phrase: 'BACON AND CABBAGE',                   category: 'Food Dish'   },
+  { phrase: 'BANGERS AND MASH',                    category: 'Food Dish'   },
+  { phrase: 'BEANS ON TOAST',                      category: 'Food Dish'   },
+  { phrase: 'CHICKEN TIKKA MASALA',                category: 'Food Dish'   },
+  { phrase: 'CHILLI CON CARNE',                    category: 'Food Dish'   },
+  { phrase: 'DEATH BY CHOCOLATE',                  category: 'Food Dish'   },
+  { phrase: 'EGGS AND SOLDIERS',                   category: 'Food Dish'   },
+  { phrase: 'FISH AND CHIPS',                      category: 'Food Dish'   },
+  { phrase: 'MACARONI AND CHEESE',                 category: 'Food Dish'   },
+  { phrase: 'SAUSAGE AND MASH',                    category: 'Food Dish'   },
+  { phrase: 'SCAMPI AND CHIPS',                    category: 'Food Dish'   },
+  { phrase: 'SURF AND TURF',                       category: 'Food Dish'   },
+  { phrase: 'TEA AND BISCUITS',                    category: 'Food Dish'   },
+  { phrase: 'HAM AND CHEESE TOASTIE',              category: 'Food Dish'   },
+  { phrase: 'TOAD IN THE HOLE',                    category: 'Food Dish'   },
+  { phrase: 'BLACK FOREST GATEAU',                 category: 'Food Dish'   },
+  { phrase: 'BUBBLE AND SQUEAK',                   category: 'Food Dish'   },
+  { phrase: 'CHICKEN CAESAR SALAD',                category: 'Food Dish'   },
+  { phrase: 'CHICKEN NOODLE SOUP',                 category: 'Food Dish'   },
+  { phrase: 'CHOCOLATE CHIP COOKIES',              category: 'Food Dish'   },
+  { phrase: 'FISH FINGER SANDWICH',                category: 'Food Dish'   },
+  { phrase: 'FULL IRISH BREAKFAST',                category: 'Food Dish'   },
+  { phrase: 'KEY LIME PIE',                        category: 'Food Dish'   },
+  { phrase: 'LEMON MERINGUE PIE',                  category: 'Food Dish'   },
+  { phrase: 'PIGS IN BLANKETS',                    category: 'Food Dish'   },
+  { phrase: 'SPAGHETTI AND MEATBALLS',             category: 'Food Dish'   },
+  { phrase: 'STICKY TOFFEE PUDDING',               category: 'Food Dish'   },
+  { phrase: 'STRAWBERRIES AND CREAM',              category: 'Food Dish'   },
+  { phrase: 'APPLE CRUMBLE AND CUSTARD',           category: 'Food Dish'   },
+  { phrase: 'BREAD AND BUTTER PUDDING',            category: 'Food Dish'   },
+  { phrase: 'CORNED BEEF AND CABBAGE',             category: 'Food Dish'   },
+  { phrase: 'JELLY AND ICE CREAM',                 category: 'Food Dish'   },
+  { phrase: 'SALT AND CHILLI CHICKEN',             category: 'Food Dish'   },
+  { phrase: 'SALT AND VINEGAR CHIPS',              category: 'Food Dish'   },
+  { phrase: 'SPOTTED DICK AND CUSTARD',            category: 'Food Dish'   },
+  { phrase: 'STEAK AND KIDNEY PIE',                category: 'Food Dish'   },
+  { phrase: 'SWEET AND SOUR CHICKEN',              category: 'Food Dish'   },
+  { phrase: 'SCONES WITH JAM AND CREAM',           category: 'Food Dish'   },
+  { phrase: 'ROAST BEEF AND YORKSHIRE PUDDING',    category: 'Food Dish'   },
+  { phrase: 'SMOKED SALMON ON BROWN BREAD',        category: 'Food Dish'   },
+];
+
 // Letters ranked by frequency in English (E=most common, Z=rarest).
 // Difficulty score = avg rank of unique letters + 0.3 per letter in phrase.
 // Higher score = harder.
@@ -483,10 +592,6 @@ function roundRobinByCategory(phrases) {
   return result;
 }
 
-const EASY   = roundRobinByCategory(SORTED_PHRASES.slice(0, TIER_SIZE));
-const MEDIUM = roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE, TIER_SIZE * 2));
-const HARD   = roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE * 2));
-
 // Pattern repeats every 5 days: Easy, Easy, Medium, Easy, Hard.
 // Easy slots within each 5-day cycle: positions 0, 1, 3 → indices 0, 1, 2.
 const PATTERN        = ['easy', 'easy', 'medium', 'easy', 'hard'];
@@ -495,12 +600,48 @@ const EASY_SLOT_IDX  = [0, 1, -1, 2, -1]; // which easy phrase to use at each pa
 // Day 0 = 2026-06-29.
 const EPOCH = new Date('2026-06-29T00:00:00');
 
-export function getTodayPhrase() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+function dayIndexOf(date) {
+  const day = new Date(date);
+  day.setHours(0, 0, 0, 0);
   const epoch = new Date(EPOCH);
   epoch.setHours(0, 0, 0, 0);
-  const dayIndex = Math.floor((today - epoch) / 86400000);
+  return Math.floor((day - epoch) / 86400000);
+}
+
+// How many phrases of each tier the schedule consumes on days before dayIndex.
+function tierUsageBefore(dayIndex) {
+  const used = { easy: 0, medium: 0, hard: 0 };
+  for (const tier of PATTERN) used[tier] += Math.floor(dayIndex / 5);
+  for (const tier of PATTERN.slice(0, dayIndex % 5)) used[tier] += 1;
+  return used;
+}
+
+// Days before this date keep the original PHRASES-only schedule untouched, so
+// nobody's past (or in-progress) answer changes. From this date on, each
+// tier's not-yet-used phrases are merged with ADDED_PHRASES and re-interleaved
+// by category. Must be later than the day the change is deployed.
+const SCHEDULE_FROZEN_BEFORE = new Date('2026-10-23T00:00:00');
+const FROZEN_USAGE = tierUsageBefore(dayIndexOf(SCHEDULE_FROZEN_BEFORE));
+
+// Added phrases are tiered against the original tier boundaries rather than
+// re-splitting everything, which would shuffle the frozen part.
+const EASY_MAX   = difficulty(SORTED_PHRASES[TIER_SIZE - 1]);
+const MEDIUM_MAX = difficulty(SORTED_PHRASES[TIER_SIZE * 2 - 1]);
+const tierOf = (p) => difficulty(p) <= EASY_MAX ? 'easy' : difficulty(p) <= MEDIUM_MAX ? 'medium' : 'hard';
+
+function buildTier(original, tier) {
+  const frozen = original.slice(0, FROZEN_USAGE[tier]);
+  const rest = [...original.slice(FROZEN_USAGE[tier]), ...ADDED_PHRASES.filter((p) => tierOf(p) === tier)]
+    .sort((a, b) => difficulty(a) - difficulty(b));
+  return [...frozen, ...roundRobinByCategory(rest)];
+}
+
+const EASY   = buildTier(roundRobinByCategory(SORTED_PHRASES.slice(0, TIER_SIZE)), 'easy');
+const MEDIUM = buildTier(roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE, TIER_SIZE * 2)), 'medium');
+const HARD   = buildTier(roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE * 2)), 'hard');
+
+export function getTodayPhrase(date = new Date()) {
+  const dayIndex = dayIndexOf(date);
 
   const cycle = Math.floor(dayIndex / 5);
   const pos   = dayIndex % 5;
