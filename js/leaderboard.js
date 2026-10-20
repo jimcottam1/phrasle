@@ -48,11 +48,11 @@ export function renderLeaderboardRows(rows) {
   const nameWidth = Math.min(20, Math.max(1, ...rows.map((row) => (row.users?.name ?? 'Anonymous').length)));
   // Both stat columns are sized to fit whichever is wider — the column
   // label or the longest value actually in the list — so the header always
-  // lines up with the numbers/times beneath it. +1ch is slack for the
-  // header's uppercase transform, which renders wider per character than
-  // the digits/colons the "ch" unit is calibrated against.
-  const wrongWidth = Math.max(WRONG_LABEL.length, ...rows.map((row) => String(row.wrong_count).length)) + 1;
-  const timeWidth = Math.max(TIME_LABEL.length, ...rows.map((row) => formatDuration(row.elapsed_ms).length)) + 1;
+  // lines up with the numbers/times beneath it. Labels get +2ch of slack for
+  // the header's uppercase transform, which renders wider per character than
+  // the digits/colons the "ch" unit is calibrated against (+1 still collided).
+  const wrongWidth = Math.max(WRONG_LABEL.length + 1, ...rows.map((row) => String(row.wrong_count).length)) + 1;
+  const timeWidth = Math.max(TIME_LABEL.length + 1, ...rows.map((row) => formatDuration(row.elapsed_ms).length)) + 1;
   const header = `
     <div class="leaderboard-row leaderboard-row--header">
       <span class="leaderboard-rank"></span>
@@ -83,16 +83,23 @@ export function buildWeeklyLeaderboardPath(weeksAgo, limit = 10) {
   return `rpc/weekly_leaderboard?weeks_ago=${weeksAgo}&limit=${limit}`;
 }
 
-const GAMES_LABEL = 'Played';
-const AVG_WRONG_LABEL = 'Avg Wrong';
-const AVG_TIME_LABEL = 'Avg Time';
+// Kept short so each stat column is only as wide as its numbers need,
+// leaving the room for names on a narrow phone.
+// The header is uppercase, whose letters run wider than a "ch", so label
+// widths get an extra ch below.
+const GAMES_LABEL = 'Games';
+const AVG_WRONG_LABEL = 'Wrong';
+const AVG_TIME_LABEL = 'Time';
 
-export function renderWeeklyLeaderboardRows(rows) {
+// The Games column is hidden on narrow screens (see main.css); there, players
+// still short of the prize threshold get a small "2/5" badge by their name
+// instead, so the one thing the count is needed for stays visible.
+export function renderWeeklyLeaderboardRows(rows, minGamesForPrize = 5) {
   if (rows.length === 0) return '';
   const nameWidth = Math.min(20, Math.max(1, ...rows.map((row) => (row.name ?? 'Anonymous').length)));
-  const gamesWidth = Math.max(GAMES_LABEL.length, ...rows.map((row) => String(row.games_played).length)) + 1;
-  const wrongWidth = Math.max(AVG_WRONG_LABEL.length, ...rows.map((row) => Number(row.avg_wrong).toFixed(1).length)) + 1;
-  const timeWidth = Math.max(AVG_TIME_LABEL.length, ...rows.map((row) => formatDuration(row.avg_elapsed_ms).length)) + 1;
+  const gamesWidth = Math.max(GAMES_LABEL.length + 1, ...rows.map((row) => String(row.games_played).length)) + 1;
+  const wrongWidth = Math.max(AVG_WRONG_LABEL.length + 1, ...rows.map((row) => Number(row.avg_wrong).toFixed(1).length)) + 1;
+  const timeWidth = Math.max(AVG_TIME_LABEL.length + 1, ...rows.map((row) => formatDuration(row.avg_elapsed_ms).length)) + 1;
   const header = `
     <div class="leaderboard-row leaderboard-row--header">
       <span class="leaderboard-rank"></span>
@@ -106,6 +113,7 @@ export function renderWeeklyLeaderboardRows(rows) {
     <div class="leaderboard-row">
       <span class="leaderboard-rank">${i + 1}</span>
       <span class="leaderboard-name" style="max-width: ${nameWidth}ch">${escapeHtml(row.name ?? 'Anonymous')}</span>
+      ${row.games_played < minGamesForPrize ? `<span class="leaderboard-games-badge">${row.games_played}/${minGamesForPrize}</span>` : ''}
       <span class="leaderboard-games" style="width: ${gamesWidth}ch">${row.games_played}</span>
       <span class="leaderboard-wrong" style="width: ${wrongWidth}ch">${Number(row.avg_wrong).toFixed(1)}</span>
       <span class="leaderboard-time" style="width: ${timeWidth}ch">${formatDuration(row.avg_elapsed_ms)}</span>

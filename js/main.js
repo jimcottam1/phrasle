@@ -584,8 +584,8 @@ async function openWeekly() {
   const winner = lastWeekRows?.find((row) => row.games_played >= MIN_GAMES_FOR_PRIZE);
   banner.classList.toggle('weekly-winner-banner--winner', !!winner);
   if (winner) {
-    banner.innerHTML = `<span class="weekly-winner-trophy">🏆</span> Last week's winner: <strong>${escapeHtml(winner.name ?? 'Anonymous')}</strong>` +
-      ` — ${Number(winner.avg_wrong).toFixed(1)} avg wrong, ${formatDuration(winner.avg_elapsed_ms)} avg`;
+    banner.innerHTML = `<span class="weekly-winner-trophy">🏆</span> Last week: <strong>${escapeHtml(winner.name ?? 'Anonymous')}</strong>` +
+      `<span class="weekly-winner-stats">${Number(winner.avg_wrong).toFixed(1)} wrong · ${formatDuration(winner.avg_elapsed_ms)}</span>`;
   } else if (lastWeekRows && lastWeekRows.length > 0) {
     banner.textContent = `No one played ${MIN_GAMES_FOR_PRIZE}+ games last week, so no prize was awarded.`;
   } else {
@@ -597,7 +597,7 @@ async function openWeekly() {
     return;
   }
 
-  content.innerHTML = renderWeeklyLeaderboardRows(thisWeekRows);
+  content.innerHTML = renderWeeklyLeaderboardRows(thisWeekRows, MIN_GAMES_FOR_PRIZE);
 }
 
 // ---------------------------------------------------------------------------

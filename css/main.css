@@ -430,7 +430,10 @@ body {
   letter-spacing: 0.05em;
   color: var(--text-muted);
 }
-.leaderboard-rank { width: 24px; font-weight: 800; color: var(--text-muted); }
+/* Fixed basis, not just a width: as a plain flex item it shrank to fit "1"
+   but not "10" whenever a row was tight, nudging rows 10+ out of line. */
+.leaderboard-rank { flex: 0 0 24px; font-weight: 800; color: var(--text-muted); }
+.leaderboard-row--header > span { white-space: nowrap; }
 /* Name/wrong/time set their own font-size (rather than inheriting the row's)
    so a "ch" width means the same number of pixels in the header row as in a
    data row — otherwise the header's smaller/uppercase text throws every
@@ -446,7 +449,25 @@ body {
 .leaderboard-wrong { flex: 0 0 auto; text-align: right; color: var(--text-muted); font-size: 0.8rem; }
 .leaderboard-time { flex: 0 0 auto; text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 0.9rem; }
 .leaderboard-empty { text-align: center; color: var(--text-muted); font-size: 0.9rem; padding: 12px 0; }
-.leaderboard-games { flex: 0 0 auto; text-align: right; color: var(--text-muted); font-size: 0.8rem; }
+/* margin-left:auto on the first stat column pushes the stats to the right
+   edge when names are short, rather than leaving a gap after them. */
+.leaderboard-games { flex: 0 0 auto; margin-left: auto; text-align: right; color: var(--text-muted); font-size: 0.8rem; }
+.leaderboard-games-badge {
+  display: none;
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+/* Must come after the base rules above to win. On a narrow phone, drop the
+   weekly Games column; the badge by the name covers what it's needed for. */
+@media (max-width: 480px) {
+  .leaderboard-games { display: none; }
+  .leaderboard-games-badge { display: inline-block; }
+  .leaderboard-wrong { margin-left: auto; }
+}
 
 /* Weekly leaderboard */
 .weekly-winner-banner {
@@ -454,8 +475,8 @@ body {
   background: var(--surface-2);
   border: 1px solid var(--green);
   border-radius: var(--radius);
-  padding: 12px;
-  margin-bottom: 12px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
   font-size: 0.9rem;
 }
 .weekly-winner-banner strong { color: var(--green-light); }
@@ -507,6 +528,14 @@ body {
   text-align: center;
   margin-bottom: 12px;
   line-height: 1.4;
+}
+.weekly-subheading summary { cursor: pointer; }
+.weekly-subheading p { margin-top: 6px; }
+.weekly-winner-stats {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 /* ---- Toast ---- */

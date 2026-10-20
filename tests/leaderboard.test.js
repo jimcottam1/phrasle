@@ -173,9 +173,9 @@ describe('renderWeeklyLeaderboardRows', () => {
     ]);
     expect(html).toContain('>1<');
     expect(html).toContain('Alice');
-    expect(html).toContain('Played');
-    expect(html).toContain('Avg Wrong');
-    expect(html).toContain('Avg Time');
+    expect(html).toContain('Games');
+    expect(html).toContain('Wrong');
+    expect(html).toContain('Time');
     expect(html).toContain('>5<');
     expect(html).toContain('>1.4<');
     expect(html).toContain('1:05');
@@ -201,6 +201,20 @@ describe('renderWeeklyLeaderboardRows', () => {
       { name: null, games_played: 1, avg_wrong: 0, avg_elapsed_ms: 1000 },
     ]);
     expect(html).toContain('Anonymous');
+  });
+
+  it('badges players still short of the prize threshold with their progress', () => {
+    const html = renderWeeklyLeaderboardRows([
+      { name: 'Short', games_played: 2, avg_wrong: 1, avg_elapsed_ms: 1000 },
+    ], 5);
+    expect(html).toContain('leaderboard-games-badge">2/5<');
+  });
+
+  it('does not badge players who have reached the prize threshold', () => {
+    const html = renderWeeklyLeaderboardRows([
+      { name: 'Done', games_played: 5, avg_wrong: 1, avg_elapsed_ms: 1000 },
+    ], 5);
+    expect(html).not.toContain('leaderboard-games-badge');
   });
 
   it('returns an empty string for an empty list', () => {
