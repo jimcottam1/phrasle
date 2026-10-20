@@ -551,6 +551,119 @@ export const ADDED_PHRASES = [
   { phrase: 'SCONES WITH JAM AND CREAM',           category: 'Food Dish'   },
   { phrase: 'ROAST BEEF AND YORKSHIRE PUDDING',    category: 'Food Dish'   },
   { phrase: 'SMOKED SALMON ON BROWN BREAD',        category: 'Food Dish'   },
+  { phrase: 'THE SOUND OF MUSIC',                  category: 'Film Title'  },
+  { phrase: 'BACK TO THE FUTURE',                  category: 'Film Title'  },
+  { phrase: 'THE WIZARD OF OZ',                    category: 'Film Title'  },
+  { phrase: 'THE LION KING',                       category: 'Film Title'  },
+  { phrase: 'THE DARK KNIGHT',                     category: 'Film Title'  },
+  { phrase: 'RAIDERS OF THE LOST ARK',             category: 'Film Title'  },
+  { phrase: 'FOUR WEDDINGS AND A FUNERAL',         category: 'Film Title'  },
+  { phrase: 'THE GREAT ESCAPE',                    category: 'Film Title'  },
+  { phrase: 'SOME LIKE IT HOT',                    category: 'Film Title'  },
+  { phrase: 'WHEN HARRY MET SALLY',                category: 'Film Title'  },
+  { phrase: 'SLEEPLESS IN SEATTLE',                category: 'Film Title'  },
+  { phrase: 'THE BREAKFAST CLUB',                  category: 'Film Title'  },
+  { phrase: 'ITS A WONDERFUL LIFE',                category: 'Film Title'  },
+  { phrase: 'BEAUTY AND THE BEAST',                category: 'Film Title'  },
+  { phrase: 'THE LITTLE MERMAID',                  category: 'Film Title'  },
+  { phrase: 'SNOW WHITE AND THE SEVEN DWARFS',     category: 'Film Title'  },
+  { phrase: 'THE KARATE KID',                      category: 'Film Title'  },
+  { phrase: 'THE SIXTH SENSE',                     category: 'Film Title'  },
+  { phrase: 'SAVING PRIVATE RYAN',                 category: 'Film Title'  },
+  { phrase: 'THE USUAL SUSPECTS',                  category: 'Film Title'  },
+  { phrase: 'MEN IN BLACK',                        category: 'Film Title'  },
+  { phrase: 'PIRATES OF THE CARIBBEAN',            category: 'Film Title'  },
+  { phrase: 'THE QUIET MAN',                       category: 'Film Title'  },
+  { phrase: 'MY LEFT FOOT',                        category: 'Film Title'  },
+  { phrase: 'IN THE NAME OF THE FATHER',           category: 'Film Title'  },
+  { phrase: 'THE WIND THAT SHAKES THE BARLEY',     category: 'Film Title'  },
+  { phrase: 'THE BANSHEES OF INISHERIN',           category: 'Film Title'  },
+  { phrase: 'THE DEVIL WEARS PRADA',               category: 'Film Title'  },
+  { phrase: 'THE GREATEST SHOWMAN',                category: 'Film Title'  },
+  { phrase: 'FERRIS BUELLERS DAY OFF',             category: 'Film Title'  },
+  { phrase: 'DEAD POETS SOCIETY',                  category: 'Film Title'  },
+  { phrase: 'THE FULL MONTY',                      category: 'Film Title'  },
+  { phrase: 'CHARIOTS OF FIRE',                    category: 'Film Title'  },
+  { phrase: 'THE KINGS SPEECH',                    category: 'Film Title'  },
+  { phrase: 'HONEY I SHRUNK THE KIDS',             category: 'Film Title'  },
+  { phrase: 'NIGHT AT THE MUSEUM',                 category: 'Film Title'  },
+  { phrase: 'CHITTY CHITTY BANG BANG',             category: 'Film Title'  },
+  { phrase: 'THE PARENT TRAP',                     category: 'Film Title'  },
+  { phrase: 'A FEW GOOD MEN',                      category: 'Film Title'  },
+  { phrase: 'GONE IN SIXTY SECONDS',               category: 'Film Title'  },
+  { phrase: 'THE BOURNE IDENTITY',                 category: 'Film Title'  },
+  { phrase: 'NO COUNTRY FOR OLD MEN',              category: 'Film Title'  },
+  { phrase: 'THE SHAPE OF WATER',                  category: 'Film Title'  },
+  { phrase: 'SHAKESPEARE IN LOVE',                 category: 'Film Title'  },
+  { phrase: 'DUMB AND DUMBER',                     category: 'Film Title'  },
+  { phrase: 'THE NIGHTMARE BEFORE CHRISTMAS',      category: 'Film Title'  },
+  { phrase: 'CALL ME ISHMAEL',                     category: 'Book Quote'  },
+  { phrase: 'CURIOUSER AND CURIOUSER',             category: 'Book Quote'  },
+  { phrase: 'OFF WITH THEIR HEADS',                category: 'Book Quote'  },
+  { phrase: 'WERE ALL MAD HERE',                   category: 'Book Quote'  },
+  { phrase: 'READER I MARRIED HIM',                category: 'Book Quote'  },
+  { phrase: 'THE GAME IS AFOOT',                   category: 'Book Quote'  },
+  { phrase: 'ONE RING TO RULE THEM ALL',           category: 'Book Quote'  },
+  { phrase: 'ALL FOR ONE AND ONE FOR ALL',         category: 'Book Quote'  },
+  { phrase: 'BIG BROTHER IS WATCHING YOU',         category: 'Book Quote'  },
+  { phrase: 'NOT ALL THOSE WHO WANDER ARE LOST',   category: 'Book Quote'  },
+  { phrase: 'AFTER ALL TOMORROW IS ANOTHER DAY',   category: 'Book Quote'  },
+  { phrase: 'THE PAST IS A FOREIGN COUNTRY',       category: 'Book Quote'  },
+  { phrase: 'I AM NO BIRD AND NO NET ENSNARES ME', category: 'Book Quote'  },
+  { phrase: 'HAPPY HUNGER GAMES',                  category: 'Book Quote'  },
+  { phrase: 'THE BOY WHO LIVED',                   category: 'Book Quote'  },
+  { phrase: 'AFTER ALL THIS TIME ALWAYS',          category: 'Book Quote'  },
+  { phrase: 'IT WAS THE BEST OF TIMES IT WAS THE WORST OF TIMES', category: 'Book Quote'  },
+  { phrase: 'ALL ANIMALS ARE EQUAL BUT SOME ANIMALS ARE MORE EQUAL THAN OTHERS', category: 'Book Quote'  },
+  { phrase: 'IT IS A TRUTH UNIVERSALLY ACKNOWLEDGED', category: 'Book Quote'  },
+  { phrase: 'IN A HOLE IN THE GROUND THERE LIVED A HOBBIT', category: 'Book Quote'  },
+  { phrase: 'SECOND STAR TO THE RIGHT AND STRAIGHT ON TILL MORNING', category: 'Book Quote'  },
+  { phrase: 'ALL CHILDREN EXCEPT ONE GROW UP',     category: 'Book Quote'  },
+  { phrase: 'THE CLOCKS WERE STRIKING THIRTEEN',   category: 'Book Quote'  },
+  { phrase: 'WAR IS PEACE FREEDOM IS SLAVERY',     category: 'Book Quote'  },
+  { phrase: 'ALL HAPPY FAMILIES ARE ALIKE',        category: 'Book Quote'  },
+  { phrase: 'WHY IS A RAVEN LIKE A WRITING DESK',  category: 'Book Quote'  },
+  { phrase: 'LAST NIGHT I DREAMT I WENT TO MANDERLEY AGAIN', category: 'Book Quote'  },
+  { phrase: 'SO WE BEAT ON BOATS AGAINST THE CURRENT', category: 'Book Quote'  },
+  { phrase: 'MAY THE ODDS BE EVER IN YOUR FAVOUR', category: 'Book Quote'  },
+  { phrase: 'SILENT NIGHT HOLY NIGHT',             category: 'Christmas'   },
+  { phrase: 'JINGLE BELLS JINGLE ALL THE WAY',     category: 'Christmas'   },
+  { phrase: 'DECK THE HALLS WITH BOUGHS OF HOLLY', category: 'Christmas'   },
+  { phrase: 'WE WISH YOU A MERRY CHRISTMAS',       category: 'Christmas'   },
+  { phrase: 'HARK THE HERALD ANGELS SING',         category: 'Christmas'   },
+  { phrase: 'O COME ALL YE FAITHFUL',              category: 'Christmas'   },
+  { phrase: 'AWAY IN A MANGER',                    category: 'Christmas'   },
+  { phrase: 'GOOD KING WENCESLAS',                 category: 'Christmas'   },
+  { phrase: 'THE HOLLY AND THE IVY',               category: 'Christmas'   },
+  { phrase: 'THE TWELVE DAYS OF CHRISTMAS',        category: 'Christmas'   },
+  { phrase: 'A PARTRIDGE IN A PEAR TREE',          category: 'Christmas'   },
+  { phrase: 'ROCKIN AROUND THE CHRISTMAS TREE',    category: 'Christmas'   },
+  { phrase: 'LAST CHRISTMAS I GAVE YOU MY HEART',  category: 'Christmas'   },
+  { phrase: 'ITS BEGINNING TO LOOK A LOT LIKE CHRISTMAS', category: 'Christmas'   },
+  { phrase: 'DO THEY KNOW ITS CHRISTMAS',          category: 'Christmas'   },
+  { phrase: 'I WISH IT COULD BE CHRISTMAS EVERYDAY', category: 'Christmas'   },
+  { phrase: 'FAIRYTALE OF NEW YORK',               category: 'Christmas'   },
+  { phrase: 'SANTA CLAUS IS COMING TO TOWN',       category: 'Christmas'   },
+  { phrase: 'RUDOLPH THE RED NOSED REINDEER',      category: 'Christmas'   },
+  { phrase: 'FROSTY THE SNOWMAN',                  category: 'Christmas'   },
+  { phrase: 'WALKING IN A WINTER WONDERLAND',      category: 'Christmas'   },
+  { phrase: 'LET IT SNOW LET IT SNOW LET IT SNOW', category: 'Christmas'   },
+  { phrase: 'CHESTNUTS ROASTING ON AN OPEN FIRE',  category: 'Christmas'   },
+  { phrase: 'IM DREAMING OF A WHITE CHRISTMAS',    category: 'Christmas'   },
+  { phrase: 'WALKING IN THE AIR',                  category: 'Christmas'   },
+  { phrase: 'KEEP THE CHANGE YA FILTHY ANIMAL',    category: 'Christmas'   },
+  { phrase: 'GOD BLESS US EVERY ONE',              category: 'Christmas'   },
+  { phrase: 'EVERY TIME A BELL RINGS AN ANGEL GETS HIS WINGS', category: 'Christmas'   },
+  { phrase: 'SON OF A NUTCRACKER',                 category: 'Christmas'   },
+  { phrase: 'YOULL SHOOT YOUR EYE OUT',            category: 'Christmas'   },
+  { phrase: 'MIRACLE ON THIRTY FOURTH STREET',     category: 'Christmas'   },
+  { phrase: 'HOW THE GRINCH STOLE CHRISTMAS',      category: 'Christmas'   },
+  { phrase: 'TWAS THE NIGHT BEFORE CHRISTMAS',     category: 'Christmas'   },
+  { phrase: 'MERRY CHRISTMAS AND A HAPPY NEW YEAR', category: 'Christmas'   },
+  { phrase: 'CHRISTMAS COMES BUT ONCE A YEAR',     category: 'Christmas'   },
+  { phrase: 'THE LATE LATE TOY SHOW',              category: 'Christmas'   },
+  { phrase: 'ST STEPHENS DAY',                     category: 'Christmas'   },
+  { phrase: 'THE WREN BOYS',                       category: 'Christmas'   },
 ];
 
 // Letters ranked by frequency in English (E=most common, Z=rarest).
@@ -629,34 +742,54 @@ const EASY_MAX   = difficulty(SORTED_PHRASES[TIER_SIZE - 1]);
 const MEDIUM_MAX = difficulty(SORTED_PHRASES[TIER_SIZE * 2 - 1]);
 const tierOf = (p) => difficulty(p) <= EASY_MAX ? 'easy' : difficulty(p) <= MEDIUM_MAX ? 'medium' : 'hard';
 
-// Each tier used to be round-robined on its own, which can't see what the
-// other tiers just served — so the same category could land on back-to-back
-// days (and the new categories, sorting first in every tier, opened with
-// three Book Titles in four days). From the freeze date on, the schedule is
-// instead built day by day across all tiers: each day takes the category in
-// that day's tier that hasn't been seen for at least MIN_CATEGORY_GAP days
-// and is furthest behind its fair share of that tier (so a big category like
-// Song Lyric comes up proportionally more often, evenly spread, and small ones
-// like Shakespeare still turn up early). Within a category, easiest first.
+// From the freeze date on, the schedule is a plain day-by-day list built
+// across all tiers, rather than one queue per tier — independent per-tier
+// queues can't see what the other tiers just served (so a category could land
+// on back-to-back days), and can't hold a seasonal phrase back for months
+// without falling out of step with the day pattern.
+//
+// Each day keeps its Easy/Medium/Hard slot from PATTERN and takes, from that
+// tier, the category not seen for MIN_CATEGORY_GAP days that is furthest
+// behind its fair share of the tier (so big categories like Song Lyric come
+// up proportionally more often, evenly spread). Within a category, easiest
+// first. When a tier runs dry it refills with all of its phrases, so the same
+// spacing rules carry on after the first full cycle.
 const MIN_CATEGORY_GAP = 4;
+const SCHEDULE_LENGTH = 20 * 365; // days; past this the list wraps — far beyond any real need
 
-function buildSchedule(originals) {
+// Seasonal categories only come up inside their window, and take priority
+// there whenever the gap rule allows (roughly every 4-5 days).
+const SEASONAL = {
+  Christmas: (date) => date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 6),
+};
+
+function buildSchedule(originalTiers) {
   const freezeDay = dayIndexOf(SCHEDULE_FROZEN_BEFORE);
-  const tiers = {};
-  const pools = {};
-  const shares = {}; // category -> { total, taken } per tier
-  for (const tier of ['easy', 'medium', 'hard']) {
-    tiers[tier] = originals[tier].slice(0, FROZEN_USAGE[tier]);
-    const rest = [...originals[tier].slice(FROZEN_USAGE[tier]), ...ADDED_PHRASES.filter((p) => tierOf(p) === tier)]
-      .sort((a, b) => difficulty(a) - difficulty(b));
-    pools[tier] = new Map();
-    shares[tier] = new Map();
-    for (const p of rest) {
-      if (!pools[tier].has(p.category)) pools[tier].set(p.category, []);
-      pools[tier].get(p.category).push(p);
+  const byTier = (phrases, tier) => phrases.filter((p) => tierOf(p) === tier);
+  const allOriginal = { easy: originalTiers.easy, medium: originalTiers.medium, hard: originalTiers.hard };
+
+  // pools[tier][category] = { queue, total }; regular and seasonal kept apart
+  // so a seasonal pool sitting unused for months never blocks a refill.
+  const makePool = (phrases) => {
+    const pool = new Map();
+    for (const p of [...phrases].sort((a, b) => difficulty(a) - difficulty(b))) {
+      if (!pool.has(p.category)) pool.set(p.category, { queue: [], total: 0, taken: 0 });
+      pool.get(p.category).queue.push(p);
+      pool.get(p.category).total++;
     }
-    for (const [cat, queue] of pools[tier]) shares[tier].set(cat, { total: queue.length, taken: 0 });
+    return pool;
+  };
+  const isSeasonal = (p) => p.category in SEASONAL;
+  const regular = {};
+  const seasonal = {};
+  const fullCycle = {};
+  for (const tier of ['easy', 'medium', 'hard']) {
+    const added = byTier(ADDED_PHRASES, tier);
+    fullCycle[tier] = [...allOriginal[tier], ...added.filter((p) => !isSeasonal(p))];
+    regular[tier] = makePool([...allOriginal[tier].slice(FROZEN_USAGE[tier]), ...added.filter((p) => !isSeasonal(p))]);
+    seasonal[tier] = makePool(added.filter(isSeasonal));
   }
+  const seasonalAll = Object.fromEntries(['easy', 'medium', 'hard'].map((t) => [t, byTier(ADDED_PHRASES, t).filter(isSeasonal)]));
 
   // Seed "last seen" from the frozen days so the first new days don't repeat
   // whatever was just played.
@@ -664,43 +797,77 @@ function buildSchedule(originals) {
   const used = { easy: 0, medium: 0, hard: 0 };
   for (let day = 0; day < freezeDay; day++) {
     const tier = PATTERN[day % 5];
-    lastSeen.set(tiers[tier][used[tier]++ % tiers[tier].length].category, day);
+    lastSeen.set(originalTiers[tier][used[tier]++].category, day);
+  }
+  const rested = (cat, day) => day - (lastSeen.get(cat) ?? -Infinity) >= MIN_CATEGORY_GAP;
+  const take = (pool, category, day) => {
+    const entry = pool.get(category);
+    const phrase = entry.queue.shift();
+    entry.taken++;
+    if (entry.queue.length === 0) pool.delete(category);
+    lastSeen.set(category, day);
+    return phrase;
+  };
+
+  // Built lazily, only as far as the latest day asked for: the game only ever
+  // needs today, and building all 20 years up front cost ~0.4s on page load.
+  const schedule = [];
+  let day = freezeDay;
+  function extend() {
+    const tier = PATTERN[day % 5];
+    const date = new Date(EPOCH);
+    date.setDate(date.getDate() + day);
+
+    const inSeason = [...seasonal[tier].keys()].filter((cat) => SEASONAL[cat](date) && rested(cat, day));
+    if (inSeason.length) {
+      schedule.push(take(seasonal[tier], inSeason[0], day));
+      if (seasonal[tier].size === 0) seasonal[tier] = makePool(seasonalAll[tier]);
+      return;
+    }
+
+    const pool = regular[tier];
+    const progress = (cat) => (pool.get(cat).taken + 0.5) / pool.get(cat).total;
+    const candidates = [...pool.keys()];
+    const fresh = candidates.filter((cat) => rested(cat, day));
+    const category = (fresh.length ? fresh : candidates).reduce((best, cat) => {
+      if (progress(cat) !== progress(best)) return progress(cat) < progress(best) ? cat : best;
+      return (lastSeen.get(cat) ?? -Infinity) < (lastSeen.get(best) ?? -Infinity) ? cat : best;
+    });
+    schedule.push(take(pool, category, day));
+    if (pool.size === 0) regular[tier] = makePool(fullCycle[tier]);
   }
 
-  for (let day = freezeDay; [...Object.values(pools)].some((pool) => pool.size > 0); day++) {
-    const tier = PATTERN[day % 5];
-    const pool = pools[tier];
-    const progress = (cat) => (shares[tier].get(cat).taken + 0.5) / shares[tier].get(cat).total;
-    if (pool.size === 0) continue;
-    const candidates = [...pool.entries()];
-    const rested = candidates.filter(([cat]) => !(day - (lastSeen.get(cat) ?? -Infinity) < MIN_CATEGORY_GAP));
-    const [category, queue] = (rested.length ? rested : candidates).reduce((best, entry) => {
-      if (progress(entry[0]) !== progress(best[0])) return progress(entry[0]) < progress(best[0]) ? entry : best;
-      return (lastSeen.get(entry[0]) ?? -Infinity) < (lastSeen.get(best[0]) ?? -Infinity) ? entry : best;
-    });
-    tiers[tier].push(queue.shift());
-    shares[tier].get(category).taken++;
-    if (queue.length === 0) pool.delete(category);
-    lastSeen.set(category, day);
-  }
-  return tiers;
+  return function scheduleAt(offset) {
+    while (schedule.length <= offset) {
+      extend();
+      day++;
+    }
+    return schedule[offset];
+  };
 }
 
-const { easy: EASY, medium: MEDIUM, hard: HARD } = buildSchedule({
+const ORIGINAL_TIERS = {
   easy:   roundRobinByCategory(SORTED_PHRASES.slice(0, TIER_SIZE)),
   medium: roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE, TIER_SIZE * 2)),
   hard:   roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE * 2)),
-});
+};
+const FREEZE_DAY = dayIndexOf(SCHEDULE_FROZEN_BEFORE);
+const scheduleAt = buildSchedule(ORIGINAL_TIERS);
 
 export function getTodayPhrase(date = new Date()) {
   const dayIndex = dayIndexOf(date);
+  const tier = PATTERN[dayIndex % 5];
 
-  const cycle = Math.floor(dayIndex / 5);
-  const pos   = dayIndex % 5;
-  const tier  = PATTERN[pos];
-
-  const phrase = tier === 'easy'   ? EASY[(cycle * 3 + EASY_SLOT_IDX[pos]) % EASY.length]
-               : tier === 'medium' ? MEDIUM[cycle % MEDIUM.length]
-               :                     HARD[cycle % HARD.length];
+  let phrase;
+  if (dayIndex < FREEZE_DAY) {
+    // Original formula, unchanged, for every day already played.
+    const cycle = Math.floor(dayIndex / 5);
+    const pos   = dayIndex % 5;
+    phrase = tier === 'easy'   ? ORIGINAL_TIERS.easy[(cycle * 3 + EASY_SLOT_IDX[pos]) % ORIGINAL_TIERS.easy.length]
+           : tier === 'medium' ? ORIGINAL_TIERS.medium[cycle % ORIGINAL_TIERS.medium.length]
+           :                     ORIGINAL_TIERS.hard[cycle % ORIGINAL_TIERS.hard.length];
+  } else {
+    phrase = scheduleAt((dayIndex - FREEZE_DAY) % SCHEDULE_LENGTH);
+  }
   return { ...phrase, tier: tier.charAt(0).toUpperCase() + tier.slice(1) };
 }
