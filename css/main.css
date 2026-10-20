@@ -336,9 +336,13 @@ body {
   .leaderboard-row { gap: 6px; }
 }
 
+/* Android (Samsung Internet / Chrome) draws an overlay scrollbar on top of
+   the content rather than beside it, so without this right padding it sits
+   over the Time column. */
 .leaderboard-scroll {
   max-height: 50vh;
   overflow-y: auto;
+  padding-right: 10px;
 }
 
 .modal-title {
