@@ -629,16 +629,68 @@ const EASY_MAX   = difficulty(SORTED_PHRASES[TIER_SIZE - 1]);
 const MEDIUM_MAX = difficulty(SORTED_PHRASES[TIER_SIZE * 2 - 1]);
 const tierOf = (p) => difficulty(p) <= EASY_MAX ? 'easy' : difficulty(p) <= MEDIUM_MAX ? 'medium' : 'hard';
 
-function buildTier(original, tier) {
-  const frozen = original.slice(0, FROZEN_USAGE[tier]);
-  const rest = [...original.slice(FROZEN_USAGE[tier]), ...ADDED_PHRASES.filter((p) => tierOf(p) === tier)]
-    .sort((a, b) => difficulty(a) - difficulty(b));
-  return [...frozen, ...roundRobinByCategory(rest)];
+// Each tier used to be round-robined on its own, which can't see what the
+// other tiers just served — so the same category could land on back-to-back
+// days (and the new categories, sorting first in every tier, opened with
+// three Book Titles in four days). From the freeze date on, the schedule is
+// instead built day by day across all tiers: each day takes the category in
+// that day's tier that hasn't been seen for at least MIN_CATEGORY_GAP days
+// and is furthest behind its fair share of that tier (so a big category like
+// Song Lyric comes up proportionally more often, evenly spread, and small ones
+// like Shakespeare still turn up early). Within a category, easiest first.
+const MIN_CATEGORY_GAP = 4;
+
+function buildSchedule(originals) {
+  const freezeDay = dayIndexOf(SCHEDULE_FROZEN_BEFORE);
+  const tiers = {};
+  const pools = {};
+  const shares = {}; // category -> { total, taken } per tier
+  for (const tier of ['easy', 'medium', 'hard']) {
+    tiers[tier] = originals[tier].slice(0, FROZEN_USAGE[tier]);
+    const rest = [...originals[tier].slice(FROZEN_USAGE[tier]), ...ADDED_PHRASES.filter((p) => tierOf(p) === tier)]
+      .sort((a, b) => difficulty(a) - difficulty(b));
+    pools[tier] = new Map();
+    shares[tier] = new Map();
+    for (const p of rest) {
+      if (!pools[tier].has(p.category)) pools[tier].set(p.category, []);
+      pools[tier].get(p.category).push(p);
+    }
+    for (const [cat, queue] of pools[tier]) shares[tier].set(cat, { total: queue.length, taken: 0 });
+  }
+
+  // Seed "last seen" from the frozen days so the first new days don't repeat
+  // whatever was just played.
+  const lastSeen = new Map();
+  const used = { easy: 0, medium: 0, hard: 0 };
+  for (let day = 0; day < freezeDay; day++) {
+    const tier = PATTERN[day % 5];
+    lastSeen.set(tiers[tier][used[tier]++ % tiers[tier].length].category, day);
+  }
+
+  for (let day = freezeDay; [...Object.values(pools)].some((pool) => pool.size > 0); day++) {
+    const tier = PATTERN[day % 5];
+    const pool = pools[tier];
+    const progress = (cat) => (shares[tier].get(cat).taken + 0.5) / shares[tier].get(cat).total;
+    if (pool.size === 0) continue;
+    const candidates = [...pool.entries()];
+    const rested = candidates.filter(([cat]) => !(day - (lastSeen.get(cat) ?? -Infinity) < MIN_CATEGORY_GAP));
+    const [category, queue] = (rested.length ? rested : candidates).reduce((best, entry) => {
+      if (progress(entry[0]) !== progress(best[0])) return progress(entry[0]) < progress(best[0]) ? entry : best;
+      return (lastSeen.get(entry[0]) ?? -Infinity) < (lastSeen.get(best[0]) ?? -Infinity) ? entry : best;
+    });
+    tiers[tier].push(queue.shift());
+    shares[tier].get(category).taken++;
+    if (queue.length === 0) pool.delete(category);
+    lastSeen.set(category, day);
+  }
+  return tiers;
 }
 
-const EASY   = buildTier(roundRobinByCategory(SORTED_PHRASES.slice(0, TIER_SIZE)), 'easy');
-const MEDIUM = buildTier(roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE, TIER_SIZE * 2)), 'medium');
-const HARD   = buildTier(roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE * 2)), 'hard');
+const { easy: EASY, medium: MEDIUM, hard: HARD } = buildSchedule({
+  easy:   roundRobinByCategory(SORTED_PHRASES.slice(0, TIER_SIZE)),
+  medium: roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE, TIER_SIZE * 2)),
+  hard:   roundRobinByCategory(SORTED_PHRASES.slice(TIER_SIZE * 2)),
+});
 
 export function getTodayPhrase(date = new Date()) {
   const dayIndex = dayIndexOf(date);
