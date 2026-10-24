@@ -91,13 +91,16 @@ const GAMES_LABEL = 'Games';
 const AVG_WRONG_LABEL = 'Wrong';
 const AVG_TIME_LABEL = 'Time';
 
-// The Games column is hidden on narrow screens (see main.css); there, players
-// still short of the prize threshold get a small "2/5" badge by their name
-// instead, so the one thing the count is needed for stays visible.
+// Players still short of the prize threshold show their progress ("2/5") in
+// the Games column, so it's clear at a glance who can still win.
+function formatGames(gamesPlayed, minGamesForPrize) {
+  return gamesPlayed < minGamesForPrize ? `${gamesPlayed}/${minGamesForPrize}` : String(gamesPlayed);
+}
+
 export function renderWeeklyLeaderboardRows(rows, minGamesForPrize = 5) {
   if (rows.length === 0) return '';
   const nameWidth = Math.min(20, Math.max(1, ...rows.map((row) => (row.name ?? 'Anonymous').length)));
-  const gamesWidth = Math.max(GAMES_LABEL.length + 1, ...rows.map((row) => String(row.games_played).length)) + 1;
+  const gamesWidth = Math.max(GAMES_LABEL.length + 1, ...rows.map((row) => formatGames(row.games_played, minGamesForPrize).length)) + 1;
   const wrongWidth = Math.max(AVG_WRONG_LABEL.length + 1, ...rows.map((row) => Number(row.avg_wrong).toFixed(1).length)) + 1;
   const timeWidth = Math.max(AVG_TIME_LABEL.length + 1, ...rows.map((row) => formatDuration(row.avg_elapsed_ms).length)) + 1;
   const header = `
@@ -113,8 +116,7 @@ export function renderWeeklyLeaderboardRows(rows, minGamesForPrize = 5) {
     <div class="leaderboard-row">
       <span class="leaderboard-rank">${i + 1}</span>
       <span class="leaderboard-name" style="max-width: ${nameWidth}ch">${escapeHtml(row.name ?? 'Anonymous')}</span>
-      ${row.games_played < minGamesForPrize ? `<span class="leaderboard-games-badge">${row.games_played}/${minGamesForPrize}</span>` : ''}
-      <span class="leaderboard-games" style="width: ${gamesWidth}ch">${row.games_played}</span>
+      <span class="leaderboard-games" style="width: ${gamesWidth}ch">${formatGames(row.games_played, minGamesForPrize)}</span>
       <span class="leaderboard-wrong" style="width: ${wrongWidth}ch">${Number(row.avg_wrong).toFixed(1)}</span>
       <span class="leaderboard-time" style="width: ${timeWidth}ch">${formatDuration(row.avg_elapsed_ms)}</span>
     </div>

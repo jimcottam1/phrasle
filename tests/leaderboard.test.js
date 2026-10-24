@@ -203,18 +203,26 @@ describe('renderWeeklyLeaderboardRows', () => {
     expect(html).toContain('Anonymous');
   });
 
-  it('badges players still short of the prize threshold with their progress', () => {
+  it('shows progress toward the prize threshold in the Games column', () => {
     const html = renderWeeklyLeaderboardRows([
       { name: 'Short', games_played: 2, avg_wrong: 1, avg_elapsed_ms: 1000 },
     ], 5);
-    expect(html).toContain('leaderboard-games-badge">2/5<');
+    expect(html).toMatch(/leaderboard-games"[^>]*>2\/5</);
   });
 
-  it('does not badge players who have reached the prize threshold', () => {
+  it('shows a plain count once the prize threshold is reached', () => {
     const html = renderWeeklyLeaderboardRows([
-      { name: 'Done', games_played: 5, avg_wrong: 1, avg_elapsed_ms: 1000 },
+      { name: 'Done', games_played: 6, avg_wrong: 1, avg_elapsed_ms: 1000 },
     ], 5);
-    expect(html).not.toContain('leaderboard-games-badge');
+    expect(html).toMatch(/leaderboard-games"[^>]*>6</);
+  });
+
+  it('renders a Games cell on every row', () => {
+    const html = renderWeeklyLeaderboardRows([
+      { name: 'A', games_played: 6, avg_wrong: 1, avg_elapsed_ms: 1000 },
+      { name: 'B', games_played: 2, avg_wrong: 1, avg_elapsed_ms: 1000 },
+    ], 5);
+    expect(html.match(/class="leaderboard-games"/g)).toHaveLength(3);
   });
 
   it('returns an empty string for an empty list', () => {
