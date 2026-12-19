@@ -45,6 +45,22 @@ export function formatDuration(ms) {
   return `${minutes}:${String(seconds).padStart(2, '0')}`;
 }
 
+// ---------------------------------------------------------------------------
+// Christmas skin
+// ---------------------------------------------------------------------------
+
+/**
+ * True through 2 January: the skin switches itself off on 3 January.
+ * (Separate from the Christmas phrase category's own dates in data/phrases.js.)
+ * `?theme=xmas` / `?theme=none` in the page URL force it on or off, for previewing.
+ */
+export function isChristmasSeason(date = new Date(), search = '') {
+  const forced = new URLSearchParams(search).get('theme');
+  if (forced === 'xmas') return true;
+  if (forced === 'none') return false;
+  return date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 2);
+}
+
 // Share icon by result: index = wrong guesses on a win (0..MAX_WRONG-1).
 export const WIN_ICONS = ['🏆', '🌟', '😎', '🙂', '😅', '😬'];
 export const LOSS_ICON = '💀';

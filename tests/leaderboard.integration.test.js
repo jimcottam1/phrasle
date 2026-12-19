@@ -22,6 +22,9 @@ function loadIndexBody() {
 }
 
 async function importMain() {
+  // Pin the normal skin so these tests don't change with the calendar
+  // (the Christmas skin adds a greeting for players who haven't joined).
+  window.history.replaceState(null, '', '/?theme=none');
   vi.resetModules();
   return import('../js/main.js');
 }

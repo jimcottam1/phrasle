@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   MAX_WRONG, getLetterSet, isLetterInPhrase, isWin, makeGuess,
-  buildShareText, WIN_ICONS, formatDuration, loadState, saveState, loadStats, saveStats, updateStats,
+  buildShareText, WIN_ICONS, isChristmasSeason, formatDuration, loadState, saveState, loadStats, saveStats, updateStats,
   todayKey, getPlayerId, getPlayerName, setPlayerName, getLeaderboardOptIn, setLeaderboardOptIn,
 } from '../js/game.js';
 
@@ -421,5 +421,31 @@ describe('getLeaderboardOptIn / setLeaderboardOptIn', () => {
     setLeaderboardOptIn(true);
     setLeaderboardOptIn(false);
     expect(getLeaderboardOptIn()).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// isChristmasSeason
+// ---------------------------------------------------------------------------
+
+describe('isChristmasSeason', () => {
+  const d = (y, m, day) => new Date(y, m - 1, day, 12);
+
+  it.each([
+    [d(2026, 12, 1), true],
+    [d(2026, 12, 25), true],
+    [d(2026, 12, 31), true],
+    [d(2027, 1, 1), true],
+    [d(2027, 1, 2), true],
+    [d(2027, 1, 3), false],
+    [d(2027, 6, 21), false],
+    [d(2026, 11, 30), false],
+  ])('%s → %s', (date, expected) => {
+    expect(isChristmasSeason(date)).toBe(expected);
+  });
+
+  it('?theme=xmas forces it on and ?theme=none forces it off', () => {
+    expect(isChristmasSeason(d(2027, 6, 21), '?theme=xmas')).toBe(true);
+    expect(isChristmasSeason(d(2026, 12, 25), '?theme=none')).toBe(false);
   });
 });

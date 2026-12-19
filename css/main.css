@@ -563,3 +563,98 @@ body {
   .phrase-tile { width: 30px; height: 36px; font-size: 0.95rem; }
   .key { height: 48px; font-size: 0.8rem; }
 }
+
+/* =========================================================================
+   Christmas skin — body.theme-xmas, on until 2 Jan (js/game.js isChristmasSeason).
+   Green/red keep their game meanings (found / lost), so only the setting
+   changes: pine-green night, frosted tiles, bauble lives, falling snow.
+   ========================================================================= */
+body.theme-xmas {
+  --bg:        #0e1f17;
+  --surface:   #13281e;
+  --surface-2: #1b3628;
+  --border:    #2e5440;
+  --text-muted: #9fb8aa;
+  --gold:      #e2b13c;
+  background:
+    radial-gradient(ellipse at top, #18382a 0%, transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+.theme-xmas .header { border-bottom-color: var(--gold); }
+.theme-xmas .header-title::before { content: '🎄 '; }
+.theme-xmas .header-title::after  { content: ' 🎅'; }
+
+.theme-xmas .header-greeting { color: var(--gold); }
+
+.theme-xmas .hint-category-tag { border-color: var(--gold); }
+
+/* Frosted, unrevealed tiles */
+.theme-xmas .phrase-tile:not(.phrase-tile--revealed):not(.phrase-tile--loss) {
+  background: #2c4a3d;
+  border-color: #d8e6df;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Lives as baubles: red ball, shine, gold cap */
+.theme-xmas .lives-row { gap: 10px; padding-top: 12px; }
+.theme-xmas .life-pip {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 35% 30%, #ff8a80 0%, #d32f2f 45%, #8e1c1c 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.theme-xmas .life-pip::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: var(--gold);
+}
+.theme-xmas .life-pip--lost {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+.theme-xmas .life-pip--lost::before { background: var(--border); }
+
+.theme-xmas .key { border-color: var(--border); }
+.theme-xmas .btn--primary { background: #b8312f; border-color: #b8312f; }
+.theme-xmas .btn--primary:hover { background: #d24341; }
+
+/* Snow, behind the game */
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.theme-xmas .header,
+.theme-xmas .hint-banner,
+.theme-xmas .phrase-container,
+.theme-xmas .lives-row,
+.theme-xmas .keyboard-container,
+.theme-xmas .end-panel {
+  position: relative;
+  z-index: 1;
+}
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #fff;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(18px, 55vh); }
+  100% { transform: translate(-6px, 110vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
