@@ -45,10 +45,30 @@ export function formatDuration(ms) {
   return `${minutes}:${String(seconds).padStart(2, '0')}`;
 }
 
+// Share icon by result: index = wrong guesses on a win (0..MAX_WRONG-1).
+export const WIN_ICONS = ['🏆', '🌟', '😎', '🙂', '😅', '😬'];
+export const LOSS_ICON = '💀';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2026-12-19" → "19 Dec". Anything else is returned unchanged. */
+export function shortDate(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr ?? '');
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : dateStr;
+}
+
+function resultLine(wrongCount, won) {
+  if (!won) return `${LOSS_ICON} Too many wrong guesses`;
+  const icon = WIN_ICONS[Math.min(wrongCount, WIN_ICONS.length - 1)];
+  if (wrongCount === 0) return `${icon} Solved — no wrong guesses!`;
+  return `${icon} Solved — ${wrongCount} wrong guess${wrongCount !== 1 ? 'es' : ''}`;
+}
+
 export function buildShareText(phraseObj, wrongCount, won, dateStr, elapsedMs) {
-  const result  = won ? `✅ Solved — ${wrongCount} wrong guess${wrongCount !== 1 ? 'es' : ''}` : `❌ Too many wrong guesses`;
-  const timeLine = elapsedMs != null ? `⏱️ ${formatDuration(elapsedMs)}\n` : '';
-  return `Phrasle ${dateStr} — ${phraseObj.category}\n${result}\n${timeLine}Play today's Phrasle! https://jimcottam1.github.io/phrasle/`;
+  const time = elapsedMs != null ? ` ⏱️ ${formatDuration(elapsedMs)}` : '';
+  return `Phrasle ${shortDate(dateStr)} · ${phraseObj.category}\n`
+    + `${resultLine(wrongCount, won)}${time}\n`
+    + `Play today's Phrasle! https://jimcottam1.github.io/phrasle/`;
 }
 
 // ---------------------------------------------------------------------------

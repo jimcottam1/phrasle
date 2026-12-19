@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   MAX_WRONG, getLetterSet, isLetterInPhrase, isWin, makeGuess,
-  buildShareText, formatDuration, loadState, saveState, loadStats, saveStats, updateStats,
+  buildShareText, WIN_ICONS, formatDuration, loadState, saveState, loadStats, saveStats, updateStats,
   todayKey, getPlayerId, getPlayerName, setPlayerName, getLeaderboardOptIn, setLeaderboardOptIn,
 } from '../js/game.js';
 
@@ -181,6 +181,39 @@ describe('buildShareText', () => {
 
   it('includes the formatted time when elapsedMs is given', () => {
     expect(buildShareText(phraseObj, 2, true, '21 Jun', 42000)).toContain('⏱️ 0:42');
+  });
+
+  it('shows a short date for a YYYY-MM-DD key', () => {
+    const text = buildShareText(phraseObj, 2, true, '2026-12-05');
+    expect(text.split('\n')[0]).toBe('Phrasle 5 Dec · Idiom');
+  });
+
+  it('is three lines: header, result + time, link', () => {
+    const lines = buildShareText(phraseObj, 2, true, '2026-12-19', 120000).split('\n');
+    expect(lines).toEqual([
+      'Phrasle 19 Dec · Idiom',
+      '😎 Solved — 2 wrong guesses ⏱️ 2:00',
+      "Play today's Phrasle! https://jimcottam1.github.io/phrasle/",
+    ]);
+  });
+
+  it.each([
+    [0, '🏆 Solved — no wrong guesses!'],
+    [1, '🌟 Solved — 1 wrong guess'],
+    [2, '😎 Solved — 2 wrong guesses'],
+    [3, '🙂 Solved — 3 wrong guesses'],
+    [4, '😅 Solved — 4 wrong guesses'],
+    [5, '😬 Solved — 5 wrong guesses'],
+  ])('win with %i wrong shows its own icon', (wrong, line) => {
+    expect(buildShareText(phraseObj, wrong, true, '2026-12-19').split('\n')[1]).toBe(line);
+  });
+
+  it('loss shows the skull icon', () => {
+    expect(buildShareText(phraseObj, 6, false, '2026-12-19').split('\n')[1]).toBe('💀 Too many wrong guesses');
+  });
+
+  it('has an icon for every possible winning wrong-count', () => {
+    expect(WIN_ICONS).toHaveLength(MAX_WRONG);
   });
 });
 
