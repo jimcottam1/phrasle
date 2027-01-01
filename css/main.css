@@ -565,7 +565,7 @@ body {
 }
 
 /* =========================================================================
-   Christmas skin — body.theme-xmas, on until 2 Jan (js/game.js isChristmasSeason).
+   Christmas skin — body.theme-xmas, on through December (js/game.js seasonalTheme).
    Green/red keep their game meanings (found / lost), so only the setting
    changes: pine-green night, frosted tiles, bauble lives, falling snow.
    ========================================================================= */
@@ -627,34 +627,78 @@ body.theme-xmas {
 .theme-xmas .btn--primary { background: #b8312f; border-color: #b8312f; }
 .theme-xmas .btn--primary:hover { background: #d24341; }
 
-/* Snow, behind the game */
-.snow {
+/* =========================================================================
+   New Year skin — body.theme-newyear, 1-6 Jan (js/game.js seasonalTheme).
+   Midnight blue and gold, sparkler lives, falling confetti. Green/red keep
+   their game meanings here too.
+   ========================================================================= */
+body.theme-newyear {
+  --bg:        #0d1230;
+  --surface:   #151b40;
+  --surface-2: #1f2756;
+  --border:    #39437d;
+  --text-muted: #a9b2dc;
+  --gold:      #f2c94c;
+  background:
+    radial-gradient(ellipse at top, #2a2465 0%, transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+.theme-newyear .header { border-bottom-color: var(--gold); }
+.theme-newyear .header-title::before { content: '🎆 '; }
+.theme-newyear .header-title::after  { content: ' 🥂'; }
+
+.theme-newyear .header-greeting { color: var(--gold); }
+
+.theme-newyear .hint-category-tag { border-color: var(--gold); }
+
+.theme-newyear .phrase-tile:not(.phrase-tile--revealed):not(.phrase-tile--loss) {
+  background: #2b3470;
+  border-color: #c9d1ff;
+}
+
+/* Lives as glowing gold sparks */
+.theme-newyear .life-pip {
+  background: radial-gradient(circle at 50% 50%, #fff8dc 0%, #f2c94c 50%, #c98f1b 100%);
+  box-shadow: 0 0 8px rgba(242, 201, 76, 0.75);
+}
+.theme-newyear .life-pip--lost {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+.theme-newyear .key { border-color: var(--border); }
+.theme-newyear .btn--primary { background: #f2c94c; border-color: #f2c94c; color: #14193a; }
+.theme-newyear .btn--primary:hover { background: #ffdc73; }
+
+/* Snow (Christmas) or confetti (New Year), behind the game */
+.falling {
   position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
 }
-.theme-xmas .header,
-.theme-xmas .hint-banner,
-.theme-xmas .phrase-container,
-.theme-xmas .lives-row,
-.theme-xmas .keyboard-container,
-.theme-xmas .end-panel {
+.theme-seasonal .header,
+.theme-seasonal .hint-banner,
+.theme-seasonal .phrase-container,
+.theme-seasonal .lives-row,
+.theme-seasonal .keyboard-container,
+.theme-seasonal .end-panel {
   position: relative;
   z-index: 1;
 }
-.snowflake {
+.falling-piece {
   position: absolute;
   top: -20px;
-  color: #fff;
-  animation: snowfall linear infinite;
+  animation: falling linear infinite;
 }
-@keyframes snowfall {
+@keyframes falling {
   0%   { transform: translate(0, 0); }
   50%  { transform: translate(18px, 55vh); }
   100% { transform: translate(-6px, 110vh); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .snow { display: none; }
+  .falling { display: none; }
 }

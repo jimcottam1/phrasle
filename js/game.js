@@ -46,19 +46,23 @@ export function formatDuration(ms) {
 }
 
 // ---------------------------------------------------------------------------
-// Christmas skin
+// Seasonal skins
 // ---------------------------------------------------------------------------
 
 /**
- * True through 2 January: the skin switches itself off on 3 January.
+ * Which seasonal skin is on: 'xmas' through December, 'newyear' 1-6 January,
+ * otherwise null.
  * (Separate from the Christmas phrase category's own dates in data/phrases.js.)
- * `?theme=xmas` / `?theme=none` in the page URL force it on or off, for previewing.
+ * `?theme=xmas` / `?theme=newyear` / `?theme=none` in the page URL force one
+ * on, or all off, for previewing.
  */
-export function isChristmasSeason(date = new Date(), search = '') {
+export function seasonalTheme(date = new Date(), search = '') {
   const forced = new URLSearchParams(search).get('theme');
-  if (forced === 'xmas') return true;
-  if (forced === 'none') return false;
-  return date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 2);
+  if (forced === 'xmas' || forced === 'newyear') return forced;
+  if (forced === 'none') return null;
+  if (date.getMonth() === 11) return 'xmas';
+  if (date.getMonth() === 0 && date.getDate() <= 6) return 'newyear';
+  return null;
 }
 
 // Share icon by result: index = wrong guesses on a win (0..MAX_WRONG-1).

@@ -3,7 +3,7 @@ import {
   MAX_WRONG, makeGuess, isLetterInPhrase, buildShareText, formatDuration, todayKey,
   loadState, saveState, loadStats, saveStats, updateStats,
   getPlayerId, getPlayerName, setPlayerName, getLeaderboardOptIn, setLeaderboardOptIn,
-  isChristmasSeason,
+  seasonalTheme,
 } from './game.js';
 import {
   buildSubmitScorePayload, buildLeaderboardPath, renderLeaderboardRows, resolveDisplayName,
@@ -74,32 +74,55 @@ async function fetchWeeklyLeaderboard(weeksAgo) {
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Christmas skin — on until 2 Jan (see isChristmasSeason)
+// Seasonal skins: Christmas, then New Year (dates in seasonalTheme)
 // ---------------------------------------------------------------------------
 
-const XMAS = isChristmasSeason(new Date(), location.search);
+const SKINS = {
+  xmas: {
+    themeColor: '#0e1f17',
+    hello: (name) => `Happy Christmas ${name} 🎄`,
+    banner: '🎄 Happy Christmas! 🎄',
+    winIcon: '🎄',
+    lossIcon: '☃️',
+    pieces: ['❄', '•', '•'],
+    colors: ['#fff'],
+  },
+  newyear: {
+    themeColor: '#0d1230',
+    hello: (name) => `Happy New Year ${name} 🎆`,
+    banner: '🎆 Happy New Year! 🎆',
+    winIcon: '🥂',
+    lossIcon: '😞',
+    pieces: ['▪', '●', '▬'],
+    colors: ['#f2c94c', '#e8ecff', '#7fb2ff', '#f58bc2'],
+  },
+};
 
-if (XMAS) {
-  document.body.classList.add('theme-xmas');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0e1f17');
+const THEME = seasonalTheme(new Date(), location.search);
+const SKIN = THEME ? SKINS[THEME] : null;
 
-  // Gentle snowfall behind the game. Decorative only: hidden from screen
+if (SKIN) {
+  document.body.classList.add('theme-seasonal', `theme-${THEME}`);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', SKIN.themeColor);
+
+  // Gentle snow/confetti behind the game. Decorative only: hidden from screen
   // readers, ignores taps, and switched off by prefers-reduced-motion (CSS).
-  const snow = document.createElement('div');
-  snow.className = 'snow';
-  snow.setAttribute('aria-hidden', 'true');
+  const falling = document.createElement('div');
+  falling.className = 'falling';
+  falling.setAttribute('aria-hidden', 'true');
   for (let i = 0; i < 28; i++) {
-    const flake = document.createElement('span');
-    flake.className = 'snowflake';
-    flake.textContent = i % 3 === 0 ? '❄' : '•';
-    flake.style.left = `${Math.random() * 100}%`;
-    flake.style.fontSize = `${8 + Math.random() * 10}px`;
-    flake.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
-    flake.style.animationDuration = `${9 + Math.random() * 10}s`;
-    flake.style.animationDelay = `${-Math.random() * 18}s`;
-    snow.appendChild(flake);
+    const piece = document.createElement('span');
+    piece.className = 'falling-piece';
+    piece.textContent = SKIN.pieces[i % SKIN.pieces.length];
+    piece.style.color = SKIN.colors[i % SKIN.colors.length];
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.fontSize = `${8 + Math.random() * 10}px`;
+    piece.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    piece.style.animationDuration = `${9 + Math.random() * 10}s`;
+    piece.style.animationDelay = `${-Math.random() * 18}s`;
+    falling.appendChild(piece);
   }
-  document.body.prepend(snow);
+  document.body.prepend(falling);
 }
 
 const phraseObj = getTodayPhrase();
@@ -120,13 +143,13 @@ function updateHeaderGreeting() {
   const greeting = document.getElementById('header-greeting');
   const name = getPlayerName();
   if (getLeaderboardOptIn() === true && name) {
-    const hello = XMAS ? `Happy Christmas ${name} 🎄` : `Hi ${name} 👋`;
+    const hello = SKIN ? SKIN.hello(name) : `Hi ${name} 👋`;
     greeting.textContent = state.gameOver
       ? `${hello} — nice game today!`
       : `${hello} — best of luck!`;
     greeting.hidden = false;
-  } else if (XMAS) {
-    greeting.textContent = '🎄 Happy Christmas! 🎄';
+  } else if (SKIN) {
+    greeting.textContent = SKIN.banner;
     greeting.hidden = false;
   } else {
     greeting.hidden = true;
@@ -424,8 +447,8 @@ function promptLeaderboard() {
 
 function showEndPanel() {
   document.getElementById('end-title').textContent = state.won
-    ? `${XMAS ? '🎄' : '🎉'} Well done! ${state.wrongCount} wrong guess${state.wrongCount !== 1 ? 'es' : ''}`
-    : `${XMAS ? '☃️' : '😞'} Game over!`;
+    ? `${SKIN ? SKIN.winIcon : '🎉'} Well done! ${state.wrongCount} wrong guess${state.wrongCount !== 1 ? 'es' : ''}`
+    : `${SKIN ? SKIN.lossIcon : '😞'} Game over!`;
   document.getElementById('end-sub').innerHTML =
     `The phrase was <strong>${phrase}</strong> · ⏱️ ${formatDuration(state.elapsedMs)}`;
 }
